@@ -1,4 +1,4 @@
-# 地球物理作業 8-2：重力測站資料修正與重力異常解析
+# 地球物理作業 7：重力測站資料修正與重力異常解析
 
 > **課程主題**：重力探勘與重力資料修正（Gravity Reductions & Gravity Anomalies）  
 > **題目來源**：Robert J. Lillie, *Whole Earth Geophysics*, Chapter 8, Problem 8-2  
