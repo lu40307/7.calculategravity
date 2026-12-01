@@ -1,4 +1,4 @@
-"""Verification script for Problem 8-2 (Gravity Station Reductions & Anomalies).
+"""Verification script for Problem 7 (Gravity Station Reductions & Anomalies).
 
 Computes theoretical gravity, free-air correction, Bouguer correction,
 and free-air / Bouguer gravity anomalies for both (a) a land station and
