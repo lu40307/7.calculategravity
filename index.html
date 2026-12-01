@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地球物理作業 8-2：重力測站資料修正與重力異常解析</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ffffff;
+      --surface: #f4f4f4;
+      --surface-alt: #f8f9fb;
+      --surface-high: #e0e0e0;
+      --ink: #161616;
+      --ink-muted: #525252;
+      --ink-subtle: #6f6f6f;
+      --border: #e0e0e0;
+      --border-strong: #8d8d8d;
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --primary-tint: #edf5ff;
+      --purple: #6929c4;
+      --purple-tint: #f6f2ff;
+      --teal: #005d5d;
+      --teal-tint: #e6f4f4;
+      --green: #198038;
+      --green-tint: #defbe6;
+      --red: #da1e28;
+      --red-tint: #fff1f1;
+      --amber: #b28600;
+      --amber-tint: #fdf6dd;
+      --font-sans: 'Noto Sans TC', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 4px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-tint);
+      border: 1px solid #a6c8ff;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--radius);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+
+    .nav-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    .hero {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .hero-sub {
+      color: var(--ink-muted);
+      font-size: 1.03rem;
+      max-width: 78ch;
+      margin: 0 0 1.5rem;
+    }
+
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: var(--radius);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .control-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    select {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    section {
+      margin-bottom: 3.25rem;
+      scroll-margin-top: 4.5rem;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.42rem;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-subtle);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stat-note {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    .problem-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ink);
+      padding: 1.15rem 1.35rem;
+      border-radius: var(--radius);
+      margin-bottom: 1.25rem;
+    }
+
+    .problem-box p {
+      margin: 0.35rem 0;
+    }
+
+    .callout {
+      padding: 0.95rem 1.15rem;
+      border-radius: var(--radius);
+      border: 1px solid;
+      font-size: 0.92rem;
+      margin-top: 1rem;
+    }
+
+    .callout-info {
+      background: var(--primary-tint);
+      border-color: #a6c8ff;
+    }
+
+    .callout-teal {
+      background: var(--teal-tint);
+      border-color: #9ef0f0;
+    }
+
+    .callout-amber {
+      background: var(--amber-tint);
+      border-color: #f1c21b;
+    }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .ans-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      background: var(--bg);
+      padding: 0.95rem 1.05rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .ans-card.neg {
+      border-top-color: var(--purple);
+    }
+
+    .ans-card.pos {
+      border-top-color: var(--green);
+    }
+
+    .ans-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+    }
+
+    .ans-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0.15rem 0 0.4rem;
+    }
+
+    .ans-num {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .step-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.3rem;
+      background: var(--bg);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .step-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--radius);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .step-result-pill {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius);
+    }
+
+    .formula-block {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin: 0.65rem 0;
+      line-height: 1.55;
+    }
+
+    .diagram-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 1.1rem;
+      overflow-x: auto;
+    }
+
+    .diagram-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 640px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.68rem 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    td.mono, th.mono {
+      font-family: var(--font-mono);
+    }
+
+    .calc-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+    }
+
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .field input[type="number"] {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg);
+    }
+
+    .field input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.48rem 0.9rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-high);
+    }
+
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--ink-subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--surface);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-tag">GEOPHYSICS 8-2</span>
+        <span>重力測站資料修正與重力異常解析</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#problem">01 題目資料</a>
+        <a href="#part-a">02 陸地測站 (a)</a>
+        <a href="#principles">03 物理圖解</a>
+        <a href="#part-b">04 海洋測站 (b)</a>
+        <a href="#calculator">05 互動計算機</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">Robert J. Lillie · Whole Earth Geophysics · Problem 8-2</div>
+      <h1>重力測站資料修正（Free-Air &amp; Bouguer）與陸海異常比較</h1>
+      <p class="hero-sub">
+        完整推導重力測站從觀測值 <code>g<sub>obs</sub></code> 歸算至參考橢球面（大地基準面）的每一步驟：
+        包含緯度理論重力、自由空氣修正、布格板塊修正，並進一步對比測站改位於同水深海洋表面時的物理意義與異常變化。
+      </p>
+
+      <div class="control-bar">
+        <div class="control-group">
+          <label for="formulaSelect">理論重力公式：</label>
+          <select id="formulaSelect">
+            <option value="igf67_sin2" selected>IGF 1967（Lillie 課本 sin²φ / sin²2φ 式）</option>
+            <option value="igf67_sin4">IGF 1967（Chebyshev sin²φ / sin⁴φ 式）</option>
+            <option value="grs80">GRS 1980（現代國際大地參考系統）</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="bouguerSelect">布格係數 (2πG)：</label>
+          <select id="bouguerSelect">
+            <option value="0.04193" selected>0.04193 mGal·cm³/(g·m)（通用標準）</option>
+            <option value="0.04192">0.04192 mGal·cm³/(g·m)（部分課本取 4 位有效數字）</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01: Problem Statement -->
+    <section id="problem">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2>題目原始條件與測站背景</h2>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card">
+          <div class="stat-label">測站緯度 Latitude (φ)</div>
+          <div class="stat-val">48.1195° N</div>
+          <div class="stat-note">0.839844 rad</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">測站經度 Longitude (λ)</div>
+          <div class="stat-val">12.1878° E</div>
+          <div class="stat-note">德國巴伐利亞地區</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">測站高程 Elevation (h) / 水深 (d)</div>
+          <div class="stat-val">487.9 m</div>
+          <div class="stat-note">陸地高程或題 (b) 水深</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">觀測重力 Observed Gravity (g<sub>obs</sub>)</div>
+          <div class="stat-val">980,717.39 mGal</div>
+          <div class="stat-note">≈ 9.8071739 m/s²</div>
+        </div>
+      </div>
+
+      <div class="problem-box">
+        <p><strong>8-2</strong> 已知某重力測站觀測資料如上所示：</p>
+        <p><strong>a)</strong> 計算：<strong>i)</strong> 理論重力（theoretical gravity）；<strong>ii)</strong> 自由空氣修正（free-air correction）；<strong>iii)</strong> 布格修正（Bouguer correction）；<strong>iv)</strong> 自由空氣重力異常（free-air gravity anomaly）；<strong>v)</strong> 布格重力異常（Bouguer gravity anomaly）。</p>
+        <p><strong>b)</strong> 假設題 (a) 的重力測站具有完全相同的緯度、經度與觀測重力，但它位於<strong>海洋表面（海平面）</strong>上，下方海水深度為 <strong>487.9 m</strong>。請重新計算<strong>自由空氣重力異常</strong>與<strong>布格重力異常</strong>。</p>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>測站地理與地質補充：</strong>
+        題目給定的座標 <code>48.1195° N, 12.1878° E</code>（高程約 488 m）實際位於德國南部巴伐利亞州的阿爾卑斯山前緣盆地（Alpine Foreland / Molasse Basin）。計算得到的負布格重力異常（約 <code>-87.7 mGal</code>），正是阿爾卑斯造山帶深部較厚的低密度地殼「山根」（crustal root）與前陸盆地低密度沉積層所造成的均衡重力效應。
+      </div>
+    </section>
+
+    <!-- 02: Part (a) -->
+    <section id="part-a">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2>題 (a)：陸地測站計算結果與詳細步驟（h = 487.9 m）</h2>
+      </div>
+
+      <div class="answer-grid">
+        <div class="ans-card">
+          <div class="ans-tag">a-i) THEORETICAL GRAVITY</div>
+          <div class="ans-title">理論重力 g<sub>t</sub></div>
+          <div class="ans-num" id="ans-gt">980,900.99 mGal</div>
+        </div>
+        <div class="ans-card pos">
+          <div class="ans-tag">a-ii) FREE-AIR CORRECTION</div>
+          <div class="ans-title">自由空氣修正 FAC</div>
+          <div class="ans-num" id="ans-fac">+150.57 mGal</div>
+        </div>
+        <div class="ans-card neg">
+          <div class="ans-tag">a-iii) BOUGUER CORRECTION</div>
+          <div class="ans-title">布格修正 BC</div>
+          <div class="ans-num" id="ans-bc">-54.62 mGal</div>
+        </div>
+        <div class="ans-card neg">
+          <div class="ans-tag">a-iv) FREE-AIR ANOMALY</div>
+          <div class="ans-title">自由空氣異常 Δg<sub>FA</sub></div>
+          <div class="ans-num" id="ans-fa">-33.04 mGal</div>
+        </div>
+        <div class="ans-card neg">
+          <div class="ans-tag">a-v) BOUGUER ANOMALY</div>
+          <div class="ans-title">布格重力異常 Δg<sub>BA</sub></div>
+          <div class="ans-num" id="ans-ba">-87.66 mGal</div>
+        </div>
+      </div>
+
+      <div class="step-list">
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">a-i) 理論重力 Theoretical Gravity (g<sub>t</sub>)</span>
+            <span class="step-result-pill" id="pill-gt">980,900.99 mGal</span>
+          </div>
+          <p>
+            地球因自轉產生離心力（赤道最大、兩極為零）且呈赤道略鼓、兩極略扁的旋轉橢球體，導致參考橢球面上的重力隨緯度 φ 增加而變大。
+            代入緯度 <code>φ = 48.1195°</code>：
+          </p>
+          <div class="formula-block" id="formula-gt-detail"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">a-ii) 自由空氣修正 Free-Air Correction (FAC)</span>
+            <span class="step-result-pill" id="pill-fac">+150.57 mGal</span>
+          </div>
+          <p>
+            測站高出參考海平面 <code>h = 487.9 m</code>，距離地心較遠，重力隨高度以垂直梯度約 <code>-0.3086 mGal/m</code> 遞減。
+            要將高程 <code>h</code> 的觀測重力歸算回海平面（假設測站與海平面之間僅為「自由空氣」），必須<strong>加上</strong>隨高度損失的重力：
+          </p>
+          <div class="formula-block" id="formula-fac-detail"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">a-iii) 布格修正 Bouguer Correction (BC)</span>
+            <span class="step-result-pill" id="pill-bc">-54.62 mGal</span>
+          </div>
+          <p>
+            實際上測站與海平面之間並非真空或空氣，而是填滿了平均密度為標準地殼岩石密度 <code>ρ<sub>r</sub> = 2.67 g/cm³</code> 的岩層。
+            將此岩層近似為厚度 <code>h</code> 的水平無限平板（Bouguer slab），其額外向下的引力為 <code>2πGρ<sub>r</sub>h</code>。
+            歸算回海平面時，必須將這層岩石的多餘引力<strong>減去</strong>：
+          </p>
+          <div class="formula-block" id="formula-bc-detail"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">a-iv) 自由空氣重力異常 Free-Air Gravity Anomaly (Δg<sub>FA</sub>)</span>
+            <span class="step-result-pill" id="pill-fa">-33.04 mGal</span>
+          </div>
+          <p>
+            將觀測重力經緯度修正（減去 <code>g<sub>t</sub></code>）與自由空氣高度修正（加上 <code>FAC</code>）後，即得自由空氣重力異常：
+          </p>
+          <div class="formula-block" id="formula-fa-detail"></div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">a-v) 布格重力異常 Bouguer Gravity Anomaly (Δg<sub>BA</sub>)</span>
+            <span class="step-result-pill" id="pill-ba">-87.66 mGal</span>
+          </div>
+          <p>
+            在自由空氣異常的基礎上進一步扣除測站下方岩石板塊的引力（加入負號的 <code>BC</code>），即得反映地下密度橫向不均勻性的布格重力異常（本題未給地形資料，故為簡單布格異常 Simple Bouguer Anomaly）：
+          </p>
+          <div class="formula-block" id="formula-ba-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: Physical Principles Diagram -->
+    <section id="principles">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>物理原理圖解：陸地測站 vs. 海洋測站模型比較</h2>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" aria-label="陸地與海洋布格修正物理示意圖">
+          <defs>
+            <pattern id="rockHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="10" stroke="#8d8d8d" stroke-width="1.2" opacity="0.45"/>
+            </pattern>
+            <marker id="arrowDown" markerWidth="8" markerHeight="8" refX="4" refY="6" orient="auto">
+              <path d="M1,1 L4,7 L7,1 Z" fill="#0f62fe"/>
+            </marker>
+            <marker id="arrowUp" markerWidth="8" markerHeight="8" refX="4" refY="2" orient="auto">
+              <path d="M1,7 L4,1 L7,7 Z" fill="#198038"/>
+            </marker>
+          </defs>
+
+          <!-- Left Panel: Land Station (a) -->
+          <rect x="16" y="16" width="408" height="308" rx="6" fill="#ffffff" stroke="#e0e0e0"/>
+          <text x="34" y="42" font-size="15" font-weight="700" fill="#161616">題 (a) 陸地測站模型（h = +487.9 m）</text>
+          <text x="34" y="61" font-size="12" fill="#525252">測站位於海平面之上：先以自由空氣歸算至海平面，再剝除多餘岩石平板</text>
+
+          <!-- Rock slab above sea level -->
+          <rect x="44" y="115" width="352" height="82" fill="#e8e8e8" stroke="#6f6f6f"/>
+          <rect x="44" y="115" width="352" height="82" fill="url(#rockHatch)"/>
+          <!-- Basement below sea level -->
+          <rect x="44" y="197" width="352" height="98" fill="#d6d2c4" stroke="#6f6f6f"/>
+
+          <!-- Sea level dashed line -->
+          <line x1="34" y1="197" x2="408" y2="197" stroke="#0f62fe" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="52" y="215" font-size="11.5" font-weight="600" fill="#0f62fe">參考橢球面 / 海平面 (h = 0 m)</text>
+
+          <!-- Station marker -->
+          <polygon points="220,96 211,114 229,114" fill="#da1e28"/>
+          <text x="236" y="106" font-size="12" font-weight="700" fill="#da1e28">測站 g_obs</text>
+
+          <!-- Slab label -->
+          <text x="56" y="152" font-size="12" font-weight="600" fill="#161616">岩石板塊 ρ_r = 2.67 g/cm³</text>
+          <text x="56" y="170" font-size="11.5" fill="#525252">產生額外向下引力 → BC = -0.04193·ρ_r·h = -54.62 mGal</text>
+
+          <!-- Elevation arrow -->
+          <line x1="376" y1="117" x2="376" y2="195" stroke="#0f62fe" stroke-width="1.8" marker-end="url(#arrowDown)"/>
+          <text x="315" y="140" font-size="11" font-weight="600" fill="#0f62fe">FAC = +150.57</text>
+
+          <text x="56" y="255" font-size="12" font-weight="600" fill="#161616">地下地殼（含構造／山根密度異常）</text>
+          <text x="56" y="274" font-size="11.5" fill="#525252">Δg_FA = -33.04 mGal  |  Δg_BA = -87.66 mGal</text>
+
+          <!-- Right Panel: Ocean Station (b) -->
+          <rect x="456" y="16" width="408" height="308" rx="6" fill="#ffffff" stroke="#e0e0e0"/>
+          <text x="474" y="42" font-size="15" font-weight="700" fill="#161616">題 (b) 海洋表面測站模型（h = 0 m, d = 487.9 m）</text>
+          <text x="474" y="61" font-size="12" fill="#525252">測站位於海平面：FAC = 0，將低密度海水置換為標準岩石以補償質量虧損</text>
+
+          <!-- Air space -->
+          <line x1="474" y1="115" x2="848" y2="115" stroke="#0f62fe" stroke-width="2"/>
+          <text x="490" y="108" font-size="11.5" font-weight="600" fill="#0f62fe">海平面 = 測站位置 (h = 0 m → FAC = 0 mGal)</text>
+
+          <!-- Station marker on ocean surface -->
+          <polygon points="660,96 651,114 669,114" fill="#da1e28"/>
+          <text x="676" y="106" font-size="12" font-weight="700" fill="#da1e28">海洋測站 g_obs</text>
+
+          <!-- Water layer -->
+          <rect x="484" y="115" width="352" height="82" fill="#d0e2ff" stroke="#0f62fe"/>
+          <!-- Seafloor basement -->
+          <rect x="484" y="197" width="352" height="98" fill="#d6d2c4" stroke="#6f6f6f"/>
+
+          <text x="496" y="148" font-size="12" font-weight="600" fill="#002d9c">海水層 d = 487.9 m（ρ_w = 1.03 g/cm³）</text>
+          <text x="496" y="166" font-size="11.5" fill="#161616">相較岩石虧損 Δρ = (2.67 - 1.03) = +1.64 g/cm³</text>
+          <text x="496" y="184" font-size="11.5" font-weight="600" fill="#198038">置換為岩石須加回：BC_marine = +33.55 mGal</text>
+
+          <line x1="816" y1="194" x2="816" y2="119" stroke="#198038" stroke-width="1.8" marker-end="url(#arrowUp)"/>
+
+          <text x="496" y="255" font-size="12" font-weight="600" fill="#161616">海底以下地殼岩石</text>
+          <text x="496" y="274" font-size="11.5" fill="#525252">Δg_FA = -183.60 mGal  |  Δg_BA = -150.05 mGal</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 04: Part (b) -->
+    <section id="part-b">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2>題 (b)：海洋表面測站重算與陸海結果對比</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">b-1) 海洋自由空氣重力異常 Δg<sub>FA, ocean</sub></span>
+            <span class="step-result-pill" id="pill-fa-ocean">-183.60 mGal</span>
+          </div>
+          <p>
+            測站位於<strong>海洋表面（海平面）</strong>，測站高程 <code>h = 0 m</code>，因此自由空氣修正為零（<code>FAC = 0.3086 × 0 = 0 mGal</code>）。
+            因緯度未變，理論重力 <code>g<sub>t</sub></code> 與題 (a) 相同：
+          </p>
+          <div class="formula-block" id="formula-fa-ocean-detail"></div>
+          <div class="callout callout-amber">
+            <strong>為何負異常幅值大幅增加？</strong><br>
+            在題 (a) 中測站高於海平面 487.9 m，因此有 <code>+150.57 mGal</code> 的自由空氣修正補償距離效應；改放至海平面後，觀測值卻仍是原本在 487.9 m 高處測得的較低值（<code>980,717.39 mGal</code>），失去高度補償後與理論重力相差高達 <code>-183.60 mGal</code>。
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-badge">b-2) 海洋布格重力異常 Δg<sub>BA, ocean</sub></span>
+            <span class="step-result-pill" id="pill-ba-ocean">-150.05 mGal</span>
+          </div>
+          <p>
+            海洋布格修正的核心思想是「<strong>將水深 d 的海水層置換為標準地殼岩石</strong>」。
+            海水密度 <code>ρ<sub>w</sub> = 1.03 g/cm³</code> 小於標準岩石密度 <code>ρ<sub>r</sub> = 2.67 g/cm³</code>，造成每單位體積存在 <code>Δρ = 2.67 - 1.03 = 1.64 g/cm³</code> 的質量虧損。
+            把水換成岩石會增加質量與重力，故海洋布格修正為<strong>正值</strong>：
+          </p>
+          <div class="formula-block" id="formula-ba-ocean-detail"></div>
+          <div class="callout callout-teal">
+            <strong>海洋與陸地布格修正正負號為何相反？</strong><br>
+            陸地高於海平面是「多了一層岩石」，修正時要<strong>減去</strong>（負號）；海洋海面下則是「少了一層岩石（被較輕的水取代）」，修正時要<strong>補回</strong>差額（正號）。
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.75rem;">陸地測站 (a) 與海洋測站 (b) 數值對比表</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>計算項目</th>
+            <th>陸地測站 (a)：h = 487.9 m</th>
+            <th>海洋測站 (b)：h = 0 m, 水深 d = 487.9 m</th>
+            <th>差異原因說明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>理論重力 g<sub>t</sub></td>
+            <td class="mono" id="tbl-gt-a">980,900.99 mGal</td>
+            <td class="mono" id="tbl-gt-b">980,900.99 mGal</td>
+            <td>緯度相同（48.1195° N），參考重力相同</td>
+          </tr>
+          <tr>
+            <td>觀測與理論差 g<sub>obs</sub> − g<sub>t</sub></td>
+            <td class="mono" id="tbl-diff-a">-183.60 mGal</td>
+            <td class="mono" id="tbl-diff-b">-183.60 mGal</td>
+            <td>題設兩者觀測重力與緯度均相同</td>
+          </tr>
+          <tr>
+            <td>自由空氣修正 FAC</td>
+            <td class="mono" id="tbl-fac-a">+150.57 mGal</td>
+            <td class="mono">0.00 mGal</td>
+            <td>陸地須歸算回海平面；海面測站 h = 0</td>
+          </tr>
+          <tr>
+            <td><strong>自由空氣重力異常 Δg<sub>FA</sub></strong></td>
+            <td class="mono" id="tbl-fa-a"><strong>-33.04 mGal</strong></td>
+            <td class="mono" id="tbl-fa-b"><strong>-183.60 mGal</strong></td>
+            <td>海洋測站無 +150.57 mGal 高度補償</td>
+          </tr>
+          <tr>
+            <td>布格修正 BC</td>
+            <td class="mono" id="tbl-bc-a">-54.62 mGal</td>
+            <td class="mono" id="tbl-bc-b">+33.55 mGal</td>
+            <td>陸地扣除岩石 (ρ=2.67)；海洋補回水岩密度差 (Δρ=1.64)</td>
+          </tr>
+          <tr>
+            <td><strong>布格重力異常 Δg<sub>BA</sub></strong></td>
+            <td class="mono" id="tbl-ba-a"><strong>-87.66 mGal</strong></td>
+            <td class="mono" id="tbl-ba-b"><strong>-150.05 mGal</strong></td>
+            <td>陸地負值更深；海洋雖補回 +33.55 但原始差值大</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 05: Interactive Calculator -->
+    <section id="calculator">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2>互動式重力異常實驗計算機</h2>
+      </div>
+
+      <div class="calc-panel">
+        <div class="btn-row">
+          <button type="button" class="btn active" id="modeLandBtn">陸地測站模式（Part a）</button>
+          <button type="button" class="btn" id="modeOceanBtn">海洋測站模式（Part b）</button>
+          <button type="button" class="btn" id="resetBtn">重設為作業 8-2 題目數值</button>
+        </div>
+
+        <div class="calc-inputs">
+          <div class="field">
+            <label for="inLat">緯度 φ (°N)</label>
+            <input type="number" id="inLat" step="0.0001" min="-90" max="90" value="48.1195">
+            <input type="range" id="rngLat" step="0.1" min="0" max="90" value="48.1195">
+          </div>
+          <div class="field">
+            <label for="inElev" id="lblElev">高程 h (m)</label>
+            <input type="number" id="inElev" step="0.1" min="0" max="8000" value="487.9">
+            <input type="range" id="rngElev" step="10" min="0" max="4000" value="487.9">
+          </div>
+          <div class="field">
+            <label for="inGobs">觀測重力 g<sub>obs</sub> (mGal)</label>
+            <input type="number" id="inGobs" step="0.01" value="980717.39">
+          </div>
+          <div class="field">
+            <label for="inRhoR">地殼岩石密度 ρ<sub>r</sub> (g/cm³)</label>
+            <input type="number" id="inRhoR" step="0.01" min="1.5" max="3.5" value="2.67">
+          </div>
+          <div class="field">
+            <label for="inRhoW">海水密度 ρ<sub>w</sub> (g/cm³)</label>
+            <input type="number" id="inRhoW" step="0.01" min="0.9" max="1.2" value="1.03">
+          </div>
+        </div>
+
+        <div class="answer-grid" style="margin-bottom: 0;">
+          <div class="ans-card">
+            <div class="ans-tag">THEORETICAL GRAVITY</div>
+            <div class="ans-title">g<sub>t</sub></div>
+            <div class="ans-num" id="calc-gt">—</div>
+          </div>
+          <div class="ans-card pos">
+            <div class="ans-tag">FREE-AIR CORRECTION</div>
+            <div class="ans-title">FAC</div>
+            <div class="ans-num" id="calc-fac">—</div>
+          </div>
+          <div class="ans-card">
+            <div class="ans-tag">BOUGUER CORRECTION</div>
+            <div class="ans-title">BC</div>
+            <div class="ans-num" id="calc-bc">—</div>
+          </div>
+          <div class="ans-card neg">
+            <div class="ans-tag">FREE-AIR ANOMALY</div>
+            <div class="ans-title">Δg<sub>FA</sub></div>
+            <div class="ans-num" id="calc-fa">—</div>
+          </div>
+          <div class="ans-card neg">
+            <div class="ans-tag">BOUGUER ANOMALY</div>
+            <div class="ans-title">Δg<sub>BA</sub></div>
+            <div class="ans-num" id="calc-ba">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>地球物理重力探勘作業 8-2 · 支援 IGF 1967 與 GRS 1980 即時驗算</span>
+      <span>搭配 <code>solve_gravity.py</code> 與 <code>README.md</code> 使用</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULTS = {
+        lat: 48.1195,
+        elev: 487.9,
+        gobs: 980717.39,
+        rhoR: 2.67,
+        rhoW: 1.03
+      };
+
+      const formulaSelect = document.getElementById('formulaSelect');
+      const bouguerSelect = document.getElementById('bouguerSelect');
+
+      const inLat = document.getElementById('inLat');
+      const rngLat = document.getElementById('rngLat');
+      const inElev = document.getElementById('inElev');
+      const rngElev = document.getElementById('rngElev');
+      const inGobs = document.getElementById('inGobs');
+      const inRhoR = document.getElementById('inRhoR');
+      const inRhoW = document.getElementById('inRhoW');
+      const lblElev = document.getElementById('lblElev');
+
+      const modeLandBtn = document.getElementById('modeLandBtn');
+      const modeOceanBtn = document.getElementById('modeOceanBtn');
+      const resetBtn = document.getElementById('resetBtn');
+
+      let calcMode = 'land';
+
+      function calcGt(latDeg, model) {
+        const phi = latDeg * Math.PI / 180;
+        const s2 = Math.sin(phi) ** 2;
+        if (model === 'igf67_sin2') {
+          const s2_2phi = Math.sin(2 * phi) ** 2;
+          return 978031.85 * (1 + 0.0053024 * s2 - 0.0000058 * s2_2phi);
+        }
+        if (model === 'igf67_sin4') {
+          return 978031.85 * (1 + 0.005278895 * s2 + 0.000023462 * (s2 ** 2));
+        }
+        return 978032.67715 * (1 + 0.0052790414 * s2 + 0.0000232718 * (s2 ** 2));
+      }
+
+      function fmt(num, digits = 2, signed = false) {
+        const val = Number(num);
+        const absStr = Math.abs(val).toLocaleString('en-US', {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits
+        });
+        if (val < 0) return '-' + absStr;
+        if (signed && val > 0) return '+' + absStr;
+        return absStr;
+      }
+
+      function renderHomework() {
+        const model = formulaSelect.value;
+        const kB = parseFloat(bouguerSelect.value);
+        const phiDeg = DEFAULTS.lat;
+        const h = DEFAULTS.elev;
+        const gobs = DEFAULTS.gobs;
+        const rhoR = DEFAULTS.rhoR;
+        const rhoW = DEFAULTS.rhoW;
+
+        const phi = phiDeg * Math.PI / 180;
+        const s2 = Math.sin(phi) ** 2;
+        const gt = calcGt(phiDeg, model);
+        const fac = 0.3086 * h;
+        const bc = -kB * rhoR * h;
+        const fa = gobs - gt + fac;
+        const ba = fa + bc;
+
+        const diff = gobs - gt;
+        const faOcean = diff;
+        const bcMarine = kB * (rhoR - rhoW) * h;
+        const baOcean = faOcean + bcMarine;
+
+        document.getElementById('ans-gt').textContent = fmt(gt) + ' mGal';
+        document.getElementById('ans-fac').textContent = fmt(fac, 2, true) + ' mGal';
+        document.getElementById('ans-bc').textContent = fmt(bc) + ' mGal';
+        document.getElementById('ans-fa').textContent = fmt(fa) + ' mGal';
+        document.getElementById('ans-ba').textContent = fmt(ba) + ' mGal';
+
+        document.getElementById('pill-gt').textContent = fmt(gt) + ' mGal';
+        document.getElementById('pill-fac').textContent = fmt(fac, 2, true) + ' mGal';
+        document.getElementById('pill-bc').textContent = fmt(bc) + ' mGal';
+        document.getElementById('pill-fa').textContent = fmt(fa) + ' mGal';
+        document.getElementById('pill-ba').textContent = fmt(ba) + ' mGal';
+        document.getElementById('pill-fa-ocean').textContent = fmt(faOcean) + ' mGal';
+        document.getElementById('pill-ba-ocean').textContent = fmt(baOcean) + ' mGal';
+
+        let gtLine = '';
+        if (model === 'igf67_sin2') {
+          const s2_2phi = Math.sin(2 * phi) ** 2;
+          gtLine =
+            `g_t = 978,031.85 × (1 + 0.0053024·sin²φ - 0.0000058·sin²2φ)\n` +
+            `    = 978,031.85 × (1 + 0.0053024 × ${s2.toFixed(6)} - 0.0000058 × ${s2_2phi.toFixed(6)})\n` +
+            `    = ${fmt(gt, 4)} ≈ ${fmt(gt)} mGal`;
+        } else if (model === 'igf67_sin4') {
+          gtLine =
+            `g_t = 978,031.85 × (1 + 0.005278895·sin²φ + 0.000023462·sin⁴φ)\n` +
+            `    = 978,031.85 × (1 + 0.005278895 × ${s2.toFixed(6)} + 0.000023462 × ${(s2 ** 2).toFixed(6)})\n` +
+            `    = ${fmt(gt, 4)} ≈ ${fmt(gt)} mGal`;
+        } else {
+          gtLine =
+            `g_t = 978,032.67715 × (1 + 0.0052790414·sin²φ + 0.0000232718·sin⁴φ)\n` +
+            `    = 978,032.67715 × (1 + 0.0052790414 × ${s2.toFixed(6)} + 0.0000232718 × ${(s2 ** 2).toFixed(6)})\n` +
+            `    = ${fmt(gt, 4)} ≈ ${fmt(gt)} mGal`;
+        }
+        document.getElementById('formula-gt-detail').textContent = gtLine;
+
+        document.getElementById('formula-fac-detail').textContent =
+          `FAC = +0.3086 × h = +0.3086 × 487.9 = +${fac.toFixed(4)} ≈ ${fmt(fac, 2, true)} mGal`;
+
+        document.getElementById('formula-bc-detail').textContent =
+          `BC = -${kB} × ρ_r × h = -${kB} × 2.67 × 487.9 = ${bc.toFixed(4)} ≈ ${fmt(bc)} mGal\n` +
+          `（若僅問扣除量大小 |BC|，則為 ${Math.abs(bc).toFixed(2)} mGal）`;
+
+        document.getElementById('formula-fa-detail').textContent =
+          `Δg_FA = g_obs - g_t + FAC\n` +
+          `      = 980,717.39 - ${fmt(gt)} + ${fac.toFixed(2)}\n` +
+          `      = ${fa.toFixed(4)} ≈ ${fmt(fa)} mGal`;
+
+        document.getElementById('formula-ba-detail').textContent =
+          `Δg_BA = g_obs - g_t + FAC + BC = Δg_FA - |BC|\n` +
+          `      = ${fa.toFixed(2)} - ${Math.abs(bc).toFixed(2)}\n` +
+          `      = ${ba.toFixed(4)} ≈ ${fmt(ba)} mGal`;
+
+        document.getElementById('formula-fa-ocean-detail').textContent =
+          `Δg_FA,ocean = g_obs - g_t + 0\n` +
+          `           = 980,717.39 - ${fmt(gt)}\n` +
+          `           = ${faOcean.toFixed(4)} ≈ ${fmt(faOcean)} mGal`;
+
+        document.getElementById('formula-ba-ocean-detail').textContent =
+          `BC_marine = +${kB} × (ρ_r - ρ_w) × d\n` +
+          `          = +${kB} × (2.67 - 1.03) × 487.9 = +${bcMarine.toFixed(4)} ≈ +${bcMarine.toFixed(2)} mGal\n` +
+          `Δg_BA,ocean = Δg_FA,ocean + BC_marine\n` +
+          `           = ${faOcean.toFixed(2)} + ${bcMarine.toFixed(2)} = ${baOcean.toFixed(4)} ≈ ${fmt(baOcean)} mGal`;
+
+        document.getElementById('tbl-gt-a').textContent = fmt(gt) + ' mGal';
+        document.getElementById('tbl-gt-b').textContent = fmt(gt) + ' mGal';
+        document.getElementById('tbl-diff-a').textContent = fmt(diff) + ' mGal';
+        document.getElementById('tbl-diff-b').textContent = fmt(diff) + ' mGal';
+        document.getElementById('tbl-fac-a').textContent = fmt(fac, 2, true) + ' mGal';
+        document.getElementById('tbl-fa-a').innerHTML = `<strong>${fmt(fa)} mGal</strong>`;
+        document.getElementById('tbl-fa-b').innerHTML = `<strong>${fmt(faOcean)} mGal</strong>`;
+        document.getElementById('tbl-bc-a').textContent = fmt(bc) + ' mGal';
+        document.getElementById('tbl-bc-b').textContent = fmt(bcMarine, 2, true) + ' mGal';
+        document.getElementById('tbl-ba-a').innerHTML = `<strong>${fmt(ba)} mGal</strong>`;
+        document.getElementById('tbl-ba-b').innerHTML = `<strong>${fmt(baOcean)} mGal</strong>`;
+      }
+
+      function renderCalculator() {
+        const model = formulaSelect.value;
+        const kB = parseFloat(bouguerSelect.value);
+        const lat = parseFloat(inLat.value) || 0;
+        const elev = parseFloat(inElev.value) || 0;
+        const gobs = parseFloat(inGobs.value) || 0;
+        const rhoR = parseFloat(inRhoR.value) || 0;
+        const rhoW = parseFloat(inRhoW.value) || 0;
+
+        const gt = calcGt(lat, model);
+        let fac = 0;
+        let bc = 0;
+        if (calcMode === 'land') {
+          fac = 0.3086 * elev;
+          bc = -kB * rhoR * elev;
+        } else {
+          fac = 0;
+          bc = kB * (rhoR - rhoW) * elev;
+        }
+        const fa = gobs - gt + fac;
+        const ba = fa + bc;
+
+        document.getElementById('calc-gt').textContent = fmt(gt) + ' mGal';
+        document.getElementById('calc-fac').textContent = fmt(fac, 2, true) + ' mGal';
+        document.getElementById('calc-bc').textContent = fmt(bc, 2, true) + ' mGal';
+        document.getElementById('calc-fa').textContent = fmt(fa) + ' mGal';
+        document.getElementById('calc-ba').textContent = fmt(ba) + ' mGal';
+      }
+
+      formulaSelect.addEventListener('change', () => {
+        renderHomework();
+        renderCalculator();
+      });
+      bouguerSelect.addEventListener('change', () => {
+        renderHomework();
+        renderCalculator();
+      });
+
+      inLat.addEventListener('input', () => {
+        rngLat.value = inLat.value;
+        renderCalculator();
+      });
+      rngLat.addEventListener('input', () => {
+        inLat.value = rngLat.value;
+        renderCalculator();
+      });
+      inElev.addEventListener('input', () => {
+        rngElev.value = inElev.value;
+        renderCalculator();
+      });
+      rngElev.addEventListener('input', () => {
+        inElev.value = rngElev.value;
+        renderCalculator();
+      });
+      [inGobs, inRhoR, inRhoW].forEach(el => el.addEventListener('input', renderCalculator));
+
+      modeLandBtn.addEventListener('click', () => {
+        calcMode = 'land';
+        modeLandBtn.classList.add('active');
+        modeOceanBtn.classList.remove('active');
+        lblElev.textContent = '高程 h (m)';
+        renderCalculator();
+      });
+
+      modeOceanBtn.addEventListener('click', () => {
+        calcMode = 'ocean';
+        modeOceanBtn.classList.add('active');
+        modeLandBtn.classList.remove('active');
+        lblElev.textContent = '水深 d (m)';
+        renderCalculator();
+      });
+
+      resetBtn.addEventListener('click', () => {
+        inLat.value = DEFAULTS.lat;
+        rngLat.value = DEFAULTS.lat;
+        inElev.value = DEFAULTS.elev;
+        rngElev.value = DEFAULTS.elev;
+        inGobs.value = DEFAULTS.gobs;
+        inRhoR.value = DEFAULTS.rhoR;
+        inRhoW.value = DEFAULTS.rhoW;
+        renderCalculator();
+      });
+
+      renderHomework();
+      renderCalculator();
+    })();
+  </script>
+</body>
+</html>
