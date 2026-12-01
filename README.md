@@ -1,74 +1,73 @@
 # 地球物理作業 7：重力測站資料修正與重力異常解析
 
-> **課程主題**：重力探勘與重力資料修正（Gravity Reductions & Gravity Anomalies）  
-> **線上網頁**：啟用 GitHub Pages 後可透過 `index.html` 瀏覽簡潔版作業解析與互動驗算工具。
+> **線上網頁**：在瀏覽器開啟 `index.html`（或透過 GitHub Pages）即可查看完整圖解、算式與互動驗算工具。
 
 ---
 
-## 1. 題目內容（第 7 題）
+## 1. 題目原文與說明
 
-已知某重力測站觀測資料如下：
-- **緯度（Latitude, $\phi$）**：$48.1195^\circ\text{ N}$
-- **經度（Longitude, $\lambda$）**：$12.1878^\circ\text{ E}$
-- **高程（Elevation, $h$）**：$487.9\text{ m}$
-- **觀測重力（Observed gravity, $g_{\text{obs}}$）**：$980,717.39\text{ mGal}$
+**7.** Given the following data for a gravity station:
+- Latitude: $48.1195^\circ\text{ N}$
+- Longitude: $12.1878^\circ\text{ E}$
+- Elevation: $487.9\text{ m}$
+- Observed gravity: $980,717.39\text{ mGal}$
 
-**a)** 計算以下各項數值：
-- **i)** 理論重力（theoretical gravity, $g_t$）
-- **ii)** 自由空氣修正（free-air correction, $\text{FAC}$）
-- **iii)** 布格修正（Bouguer correction, $\text{BC}$）
-- **iv)** 自由空氣重力異常（free-air gravity anomaly, $\Delta g_{\text{FA}}$）
-- **v)** 布格重力異常（Bouguer gravity anomaly, $\Delta g_{\text{BA}}$）
+**a)** Calculate the: **i)** theoretical gravity; **ii)** free air correction; **iii)** Bouguer correction; **iv)** free air gravity anomaly; and **v)** Bouguer gravity anomaly.  
+**b)** Suppose that the gravity station in (a) had exactly the same latitude, longitude and observed gravity, but it was located on the surface of the ocean, over a water depth of $487.9\text{ m}$. Recompute the free-air and Bouguer gravity anomalies.
 
-**b)** 假設題 (a) 中的重力測站具有完全相同的緯度、經度與觀測重力，但測站位於海平面上（$h = 0\text{ m}$），其下方海水深度為 $d = 487.9\text{ m}$。請重新計算**自由空氣重力異常**與**布格重力異常**。
+**白話翻譯**：  
+已知某個重力測站的經緯度、海拔高度（$487.9\text{ m}$）與實際量到的重力值（$980,717.39\text{ mGal}$）：
+- **題 (a)**：測站在陸地上，請依序算出：i) 理論重力、ii) 自由空氣修正、iii) 布格修正、iv) 自由空氣重力異常、v) 布格重力異常。
+- **題 (b)**：如果緯度、經度、實際量到的重力都不變，但測站改放在「海平面上」，底下海水深度是 $487.9\text{ m}$，請重新算出「自由空氣重力異常」和「布格重力異常」。
 
 ---
 
-## 2. 計算公式與答案總覽
+## 2. 為什麼要這樣做？（白話觀念）
 
-> 採用國際重力公式 **IGF 1967**：
-> $$g_t = 978{,}031.85\left(1 + 0.0053024\sin^2\phi - 0.0000058\sin^2 2\phi\right)\ \text{mGal}$$
-> 標準地殼岩石密度 $\rho_r = 2.67\text{ g/cm}^3$，海水密度 $\rho_w = 1.03\text{ g/cm}^3$，布格常數 $2\pi G \approx 0.04193\text{ mGal}\cdot\text{cm}^3/(\text{g}\cdot\text{m})$。
+我們想用重力儀找出「地底下哪裡有特別重或特別輕的物質」，但直接量到的重力會受到**緯度、高度、腳下岩層／海水**的影響。因此要先扣掉這些已知影響，才能看出真正的地下異常：
 
-### (a) 陸地測站（$h = 487.9\text{ m}$）
+1. **理論重力（Theoretical Gravity, $g_t$）**  
+   地球會自轉且不是正圓球（赤道微凸、兩極微扁），不同緯度原本的重力就不一樣。「理論重力」就是這條緯度的**理想標準值（算在海平面上）**，用來當比較的基準線。
+2. **自由空氣修正（Free-Air Correction, $\text{FAC}$）**  
+   測站在高處時離地心較遠，重力會變弱（每升高 $1\text{ m}$ 約少 $0.3086\text{ mGal}$）。為了把山上量到的數值「搬回海平面」和理論重力比較，必須把因高度變弱的重力**加回來**。這一步只算高度距離，先不管腳下踩著什麼。
+3. **布格修正（Bouguer Correction, $\text{BC}$）**  
+   - **陸地**：測站與海平面之間其實塞滿了岩石（平均密度 $\rho_r = 2.67\text{ g/cm}^3$）。這層岩石會多出額外引力，使讀數偏大，所以要把它**扣掉**（負號）。
+   - **海洋**：海平面底下本來該是岩石的地方現在裝了比較輕的海水（$\rho_w = 1.03\text{ g/cm}^3$），質量比較少。為了和標準岩石比較，要把這層海水想像成「換回岩石」，補回密度差 $(\rho_r - \rho_w)$ 造成的引力，所以是**加上去**（正號）。
+4. **重力異常（Gravity Anomaly）**  
+   將實際測到的重力修正回海平面後，減掉「理論重力基準值」，剩下的差值就是異常。負值表示測站下方整體質量比標準模型輕，正值表示比較重。
 
-| 項目 | 符號 | 計算公式 | 計算結果 |
-| :--- | :---: | :--- | :---: |
-| **i) 理論重力** | $g_t$ | $g_t = 978{,}031.85(1 + 0.0053024\sin^2\phi - 0.0000058\sin^2 2\phi)$ | **`980,900.99 mGal`** |
-| **ii) 自由空氣修正** | $\text{FAC}$ | $\text{FAC} = +0.3086\,h$ | **`+150.57 mGal`** |
-| **iii) 布格修正** | $\text{BC}$ | $\text{BC} = -0.04193\,\rho_r\,h$（板塊效應量值 $54.62\text{ mGal}$） | **`-54.62 mGal`** |
-| **iv) 自由空氣重力異常** | $\Delta g_{\text{FA}}$ | $\Delta g_{\text{FA}} = g_{\text{obs}} - g_t + \text{FAC}$ | **`-33.04 mGal`** |
-| **v) 布格重力異常** | $\Delta g_{\text{BA}}$ | $\Delta g_{\text{BA}} = g_{\text{obs}} - g_t + \text{FAC} + \text{BC}$ | **`-87.66 mGal`** |
+---
+
+## 3. 解題步驟與答案總覽
+
+> 採用公式：**IGF 1967** 理論重力式，岩石密度 $\rho_r = 2.67\text{ g/cm}^3$，海水密度 $\rho_w = 1.03\text{ g/cm}^3$，布格係數 $0.04193$。
+
+### (a) 陸地測站（高度 $h = 487.9\text{ m}$）
+
+1. **i) 理論重力**：代入緯度 $\phi = 48.1195^\circ$
+   $$g_t = 978{,}031.85\left(1 + 0.0053024\sin^2\phi - 0.0000058\sin^2 2\phi\right) \approx \mathbf{980{,}900.99\ \mathrm{mGal}}$$
+2. **ii) 自由空氣修正**：因高度 $487.9\text{ m}$ 損失的重力，須加回
+   $$\mathrm{FAC} = +0.3086 \times 487.9 \approx \mathbf{+150.57\ \mathrm{mGal}}$$
+3. **iii) 布格修正**：扣掉腳下 $487.9\text{ m}$ 厚岩石板塊的引力
+   $$\mathrm{BC} = -0.04193 \times 2.67 \times 487.9 \approx \mathbf{-54.62\ \mathrm{mGal}}$$
+4. **iv) 自由空氣重力異常**：觀測值減理論值，再加上高度修正
+   $$\Delta g_{\mathrm{FA}} = 980{,}717.39 - 980{,}900.99 + 150.57 \approx \mathbf{-33.04\ \mathrm{mGal}}$$
+5. **v) 布格重力異常**：自由空氣異常再扣掉岩石板塊引力
+   $$\Delta g_{\mathrm{BA}} = -33.04 - 54.62 \approx \mathbf{-87.66\ \mathrm{mGal}}$$
 
 ### (b) 海洋測站（海平面 $h = 0\text{ m}$，水深 $d = 487.9\text{ m}$）
 
-| 項目 | 符號 | 計算公式 | 計算結果 |
-| :--- | :---: | :--- | :---: |
-| **海洋自由空氣異常** | $\Delta g_{\text{FA, ocean}}$ | $\Delta g_{\text{FA, ocean}} = g_{\text{obs}} - g_t + 0$ | **`-183.60 mGal`** |
-| **海洋布格修正** | $\text{BC}_{\text{marine}}$ | $\text{BC}_{\text{marine}} = +0.04193(\rho_r - \rho_w)\,d$ | **`+33.55 mGal`** |
-| **海洋布格重力異常** | $\Delta g_{\text{BA, ocean}}$ | $\Delta g_{\text{BA, ocean}} = \Delta g_{\text{FA, ocean}} + \text{BC}_{\text{marine}}$ | **`-150.05 mGal`** |
+1. **海洋自由空氣重力異常**：測站就在海平面（$h = 0\text{ m}$），所以自由空氣修正為 $0$
+   $$\Delta g_{\mathrm{FA,\,ocean}} = 980{,}717.39 - 980{,}900.99 + 0 \approx \mathbf{-183.60\ \mathrm{mGal}}$$
+2. **海洋布格修正**：把 $487.9\text{ m}$ 深的海水換回岩石，補上密度差 $(2.67 - 1.03 = 1.64\text{ g/cm}^3)$ 的引力
+   $$\mathrm{BC}_{\mathrm{marine}} = +0.04193 \times (2.67 - 1.03) \times 487.9 \approx \mathbf{+33.55\ \mathrm{mGal}}$$
+3. **海洋布格重力異常**：
+   $$\Delta g_{\mathrm{BA,\,ocean}} = -183.60 + 33.55 \approx \mathbf{-150.05\ \mathrm{mGal}}$$
 
 ---
 
-## 3. 核心物理原理
+## 4. 檔案結構
 
-1. **理論重力 $g_t$**：因地球自轉離心力與扁率橢球幾何形狀，參考橢球面上的重力隨緯度 $\phi$ 增加而增大。
-2. **自由空氣修正 $\text{FAC}$**：測站位於高程 $h$ 處，距離地心較海平面遠，重力隨高度遞減約 $0.3086\text{ mGal/m}$，歸算回海平面時須加上 $\text{FAC} = +0.3086\,h$。
-3. **布格修正 $\text{BC}$**：
-   - **陸地**：測站與海平面間存在密度 $\rho_r = 2.67\text{ g/cm}^3$、厚度 $h$ 的岩石板塊，產生額外向下引力，歸算時須扣除 $\text{BC} = -2\pi G\rho_r h \approx -0.04193\,\rho_r\,h$。
-   - **海洋**：測站已於海平面（$h = 0\Rightarrow \text{FAC} = 0$），海面下水深 $d$ 由較輕的海水（$\rho_w = 1.03\text{ g/cm}^3$）取代岩石，故須將海水置換回岩石，加上密度差板塊的引力 $\text{BC}_{\text{marine}} = +0.04193(\rho_r - \rho_w)\,d$。
-
----
-
-## 4. 檔案結構與使用方式
-
-```text
-.
-├── index.html        # 互動式作業解答與原理網頁（可作為 GitHub Pages 首頁）
-├── solve_gravity.py  # Python 數值計算與多參考重力公式驗證腳本
-└── README.md         # 本說明文件
-```
-
-```bash
-python solve_gravity.py
-```
+- `index.html`：簡潔版題目、白話原理圖解、算式與互動驗算網頁
+- `solve_gravity.py`：Python 驗算腳本（執行 `python solve_gravity.py`）
+- `README.md`：本說明文件

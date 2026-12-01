@@ -14,11 +14,10 @@
       --bg: #ffffff;
       --surface: #f7f8fa;
       --ink: #1a1d21;
-      --ink-muted: #555b64;
+      --ink-muted: #525862;
       --border: #e3e6eb;
       --primary: #0f62fe;
       --primary-tint: #f0f5ff;
-      --green: #198038;
       --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
       --font-math: 'Cambria Math', 'STIX Two Text', 'Times New Roman', serif;
@@ -32,7 +31,7 @@
       font-family: var(--font-sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.7;
+      line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -42,7 +41,7 @@
     }
 
     .topbar-inner {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
       padding: 0.75rem 1.5rem;
       display: flex;
@@ -73,6 +72,7 @@
       display: flex;
       gap: 1.1rem;
       font-size: 0.86rem;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -83,34 +83,34 @@
     nav a:hover { color: var(--primary); }
 
     .container {
-      max-width: 880px;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 2.25rem 1.5rem 4rem;
+      padding: 2rem 1.5rem 4rem;
     }
 
     header.hero {
-      padding-bottom: 1.5rem;
+      padding-bottom: 1.35rem;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
     }
 
     h1 {
-      margin: 0 0 0.5rem;
-      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      margin: 0 0 0.45rem;
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
       font-weight: 700;
       line-height: 1.3;
     }
 
     .subtitle {
-      margin: 0 0 1.15rem;
+      margin: 0 0 1rem;
       color: var(--ink-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.85rem 1.5rem;
+      gap: 0.75rem 1.5rem;
       align-items: center;
       font-size: 0.85rem;
       color: var(--ink-muted);
@@ -127,34 +127,34 @@
     }
 
     section {
-      margin-bottom: 2.75rem;
+      margin-bottom: 2.65rem;
       scroll-margin-top: 1.5rem;
     }
 
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 700;
-      margin: 0 0 1rem;
-      padding-bottom: 0.4rem;
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.35rem;
       border-bottom: 1px solid var(--border);
     }
 
     h3 {
       font-size: 1.02rem;
       font-weight: 600;
-      margin: 1.35rem 0 0.45rem;
+      margin: 1.45rem 0 0.45rem;
     }
 
     .data-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 0.75rem;
       margin-bottom: 1rem;
     }
 
     .data-item {
       background: var(--surface);
-      padding: 0.75rem 0.95rem;
+      padding: 0.7rem 0.95rem;
       border-radius: 6px;
     }
 
@@ -165,20 +165,37 @@
 
     .data-item .v {
       font-family: var(--font-mono);
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       font-weight: 600;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
     }
 
-    .problem-text {
-      font-size: 0.94rem;
-      padding: 0.85rem 1.1rem;
+    .problem-box {
+      font-size: 0.93rem;
+      padding: 0.95rem 1.15rem;
       border-left: 3px solid var(--primary);
       background: var(--surface);
       border-radius: 0 6px 6px 0;
     }
 
-    .problem-text p { margin: 0.25rem 0; }
+    .problem-box p { margin: 0.3rem 0; }
+
+    .problem-zh {
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #d3d8e0;
+      color: var(--ink-muted);
+    }
+
+    .why-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.25rem;
+      font-size: 0.94rem;
+    }
+
+    .why-list li {
+      margin-bottom: 0.65rem;
+    }
 
     table {
       width: 100%;
@@ -189,7 +206,7 @@
 
     th, td {
       border-bottom: 1px solid var(--border);
-      padding: 0.62rem 0.7rem;
+      padding: 0.6rem 0.7rem;
       text-align: left;
     }
 
@@ -206,7 +223,7 @@
     }
 
     .step {
-      padding: 0.95rem 0;
+      padding: 1rem 0;
       border-bottom: 1px dashed var(--border);
     }
 
@@ -229,10 +246,14 @@
       font-weight: 600;
     }
 
-    .step p {
-      margin: 0.25rem 0 0.5rem;
+    .step-why {
+      margin: 0.2rem 0 0.55rem;
       font-size: 0.93rem;
       color: var(--ink-muted);
+    }
+
+    .step-why strong {
+      color: var(--ink);
     }
 
     .math-display {
@@ -240,9 +261,9 @@
       padding: 0.8rem 1rem;
       border-radius: 6px;
       overflow-x: auto;
-      margin: 0.4rem 0 0.25rem;
+      margin: 0.35rem 0 0.2rem;
       font-family: var(--font-math);
-      font-size: 1.06rem;
+      font-size: 1.05rem;
       line-height: 1.8;
     }
 
@@ -256,7 +277,7 @@
       border-radius: 6px;
       padding: 0.9rem;
       overflow-x: auto;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .diagram-wrap svg {
@@ -266,19 +287,9 @@
       min-width: 620px;
     }
 
-    .principle-list {
-      margin: 0.5rem 0 0;
-      padding-left: 1.25rem;
-      font-size: 0.93rem;
-    }
-
-    .principle-list li {
-      margin-bottom: 0.55rem;
-    }
-
     .calc-box {
       background: var(--surface);
-      padding: 1.15rem;
+      padding: 1.1rem;
       border-radius: 6px;
     }
 
@@ -353,7 +364,7 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding-top: 1.15rem;
+      padding-top: 1.1rem;
       font-size: 0.82rem;
       color: var(--ink-muted);
       display: flex;
@@ -372,8 +383,9 @@
       </div>
       <nav>
         <a href="#problem">題目</a>
-        <a href="#answers">解答與算式</a>
-        <a href="#principles">原理圖解</a>
+        <a href="#why">為什麼要這樣算</a>
+        <a href="#steps">解題步驟與答案</a>
+        <a href="#diagram">圖解</a>
         <a href="#calculator">驗算</a>
       </nav>
     </div>
@@ -381,8 +393,8 @@
 
   <main class="container">
     <header class="hero">
-      <h1>重力測站資料修正與重力異常計算</h1>
-      <p class="subtitle">包含理論重力、自由空氣修正、布格修正，以及陸地與海洋測站之自由空氣異常與布格異常比較。</p>
+      <h1>第 7 題：重力測站修正與重力異常</h1>
+      <p class="subtitle">用白話說明每一步修正背後的物理原因，並附上完整公式推導與陸地／海洋結果比較。</p>
       <div class="toolbar">
         <label>
           理論重力公式：
@@ -402,8 +414,10 @@
       </div>
     </header>
 
+    <!-- 1. Problem -->
     <section id="problem">
-      <h2>1. 題目與已知條件</h2>
+      <h2>1. 題目內容</h2>
+
       <div class="data-strip">
         <div class="data-item">
           <div class="k">緯度 (φ)</div>
@@ -414,7 +428,7 @@
           <div class="v">12.1878° E</div>
         </div>
         <div class="data-item">
-          <div class="k">高程 (h) / 水深 (d)</div>
+          <div class="k">高度 (h) / 水深 (d)</div>
           <div class="v">487.9 m</div>
         </div>
         <div class="data-item">
@@ -423,170 +437,191 @@
         </div>
       </div>
 
-      <div class="problem-text">
-        <p><strong>7.</strong> 依上列重力測站資料：</p>
-        <p><strong>a)</strong> 計算：<strong>i)</strong> 理論重力；<strong>ii)</strong> 自由空氣修正；<strong>iii)</strong> 布格修正；<strong>iv)</strong> 自由空氣重力異常；<strong>v)</strong> 布格重力異常。</p>
-        <p><strong>b)</strong> 若此測站具有相同緯度、經度與觀測重力，但位於水深 <strong>487.9 m</strong> 的海平面上，重算自由空氣與布格重力異常。</p>
+      <div class="problem-box">
+        <p><strong>7. Given the following data for a gravity station:</strong> Latitude: 48.1195° N, Longitude: 12.1878° E, Elevation: 487.9 m, Observed gravity: 980,717.39 mGal.</p>
+        <p><strong>a)</strong> Calculate the: <strong>i)</strong> theoretical gravity; <strong>ii)</strong> free air correction; <strong>iii)</strong> Bouguer correction; <strong>iv)</strong> free air gravity anomaly; and <strong>v)</strong> Bouguer gravity anomaly.</p>
+        <p><strong>b)</strong> Suppose that the gravity station in (a) had exactly the same latitude, longitude and observed gravity, but it was located on the surface of the ocean, over a water depth of 487.9 m. Recompute the free-air and Bouguer gravity anomalies.</p>
+
+        <div class="problem-zh">
+          <p><strong>題目白話說明：</strong></p>
+          <p><strong>a)</strong> 測站位在陸地上（海拔 487.9 公尺），依序算出：i) 理論重力、ii) 自由空氣修正、iii) 布格修正、iv) 自由空氣重力異常、v) 布格重力異常。</p>
+          <p><strong>b)</strong> 如果把測站改放在「海平面上」（高度為 0），測到的位置和重力數值都一樣，但腳下變成深度 487.9 公尺的海水，請重新計算自由空氣重力異常與布格重力異常。</p>
+        </div>
       </div>
     </section>
 
-    <section id="answers">
-      <h2>2. 答案總覽與計算算式</h2>
+    <!-- 2. Why do we do this? -->
+    <section id="why">
+      <h2>2. 為什麼要這樣做？（先懂觀念再套公式）</h2>
+      <p style="font-size: 0.94rem; color: var(--ink-muted); margin-top: 0;">
+        重力探勘的目的是想知道「地底下哪裡有特別重或特別輕的岩層／構造」。但重力儀直接量到的數值，會同時混進<strong>緯度不同、站得比較高、腳下多了一層岩石或海水</strong>這些已知的干擾。所以我們要一步步把這些已知因素整理乾淨，剩下的差值才是真正的「重力異常」：
+      </p>
+      <ul class="why-list">
+        <li>
+          <strong>為什麼要先算「理論重力」(<span class="inline-math" data-tex="g_t"><i>g</i><sub>t</sub></span>)？</strong><br>
+          地球在自轉、而且赤道略微鼓起、兩極稍微扁平，所以就算地球內部完全均勻，不同緯度的重力本來就不一樣（赤道最弱、兩極最強）。「理論重力」就是<strong>這條緯度在海平面上「應該」要量到的標準值</strong>，我們拿它當成比較的基準線。
+        </li>
+        <li>
+          <strong>為什麼要做「自由空氣修正」(<span class="inline-math" data-tex="\mathrm{FAC}">FAC</span>)？</strong><br>
+          理論重力是算在海平面（高度 0）的標準值，但題 (a) 的測站在海拔 487.9 m 的山上。離地心越遠，重力就越弱（大約每升高 1 公尺就會少 <code>0.3086 mGal</code>）。為了把山上量到的數值「搬回海平面」跟理論重力比，就必須把因為變高而少掉的那一段重力<strong>加回來</strong>。這一步只管高度距離、暫時不管測站和海平面之間有沒有岩石，所以叫自由空氣修正。
+        </li>
+        <li>
+          <strong>為什麼要做「布格修正」(<span class="inline-math" data-tex="\mathrm{BC}">BC</span>)？陸地與海洋為何正負相反？</strong><br>
+          <strong>① 陸地測站 (a)：</strong>測站和海平面之間其實不是空氣，而是夾了一層厚 487.9 m 的岩石（地殼岩石平均密度 <code>2.67 g/cm³</code>）。這層多出來的岩石會額外往下拉測站，讓重力讀數偏高。為了看清楚海平面底下的地下構造，必須把這層「多出來的岩石」拉力<strong>扣掉</strong>（負號）。<br>
+          <strong>② 海洋測站 (b)：</strong>測站就在海平面上，沒有高出海平面，所以<strong>自由空氣修正是 0</strong>。但海面底下本來應該是岩石的地方，現在裝了比較輕的海水（密度 <code>1.03 g/cm³</code>，比岩石輕很多）。為了跟標準陸地地殼基準比較，我們把這層海水想像成「換回岩石」，質量變大、重力變強，所以海洋布格修正要<strong>加上去</strong>（正號）。
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. Steps & Answers -->
+    <section id="steps">
+      <h2>3. 解題步驟與答案</h2>
 
       <table>
         <thead>
           <tr>
-            <th>題號</th>
             <th>項目</th>
-            <th>陸地測站 (a)</th>
-            <th>海洋測站 (b)</th>
+            <th>題 (a) 陸地測站（h = 487.9 m）</th>
+            <th>題 (b) 海洋測站（h = 0, 水深 d = 487.9 m）</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>a-i</td>
-            <td>理論重力 <span class="inline-math" data-tex="g_t"><i>g</i><sub>t</sub></span></td>
+            <td>i) 理論重力 <span class="inline-math" data-tex="g_t"><i>g</i><sub>t</sub></span></td>
             <td class="num" id="tbl-gt-a">980,900.99 mGal</td>
             <td class="num" id="tbl-gt-b">980,900.99 mGal</td>
           </tr>
           <tr>
-            <td>a-ii</td>
-            <td>自由空氣修正 <span class="inline-math" data-tex="\mathrm{FAC}">FAC</span></td>
+            <td>ii) 自由空氣修正 <span class="inline-math" data-tex="\mathrm{FAC}">FAC</span></td>
             <td class="num" id="tbl-fac-a">+150.57 mGal</td>
             <td class="num">0.00 mGal</td>
           </tr>
           <tr>
-            <td>a-iii / b</td>
-            <td>布格修正 <span class="inline-math" data-tex="\mathrm{BC}">BC</span></td>
+            <td>iii) 布格修正 <span class="inline-math" data-tex="\mathrm{BC}">BC</span></td>
             <td class="num" id="tbl-bc-a">-54.62 mGal</td>
             <td class="num" id="tbl-bc-b">+33.55 mGal</td>
           </tr>
           <tr>
-            <td>a-iv / b</td>
-            <td>自由空氣重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{FA}}">Δ<i>g</i><sub>FA</sub></span></td>
+            <td>iv) 自由空氣重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{FA}}">Δ<i>g</i><sub>FA</sub></span></td>
             <td class="num" id="tbl-fa-a">-33.04 mGal</td>
             <td class="num" id="tbl-fa-b">-183.60 mGal</td>
           </tr>
           <tr>
-            <td>a-v / b</td>
-            <td>布格重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{BA}}">Δ<i>g</i><sub>BA</sub></span></td>
+            <td>v) 布格重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{BA}}">Δ<i>g</i><sub>BA</sub></span></td>
             <td class="num" id="tbl-ba-a">-87.66 mGal</td>
             <td class="num" id="tbl-ba-b">-150.05 mGal</td>
           </tr>
         </tbody>
       </table>
 
-      <h3>(a) 陸地測站（<i>h</i> = 487.9 m，<i>ρ<sub>r</sub></i> = 2.67 g/cm³）</h3>
+      <h3>題 (a) 陸地測站解題步驟（高度 <i>h</i> = 487.9 m，岩石密度 <i>ρ<sub>r</sub></i> = 2.67 g/cm³）</h3>
 
       <div class="step">
         <div class="step-title">
-          <span>i) 理論重力 <span class="inline-math" data-tex="g_t"><i>g</i><sub>t</sub></span></span>
+          <span>步驟 1（i）：算出這個緯度的標準基準值 — 理論重力 <span class="inline-math" data-tex="g_t"><i>g</i><sub>t</sub></span></span>
           <span class="step-ans" id="ans-gt">980,900.99 mGal</span>
         </div>
+        <p class="step-why"><strong>為什麼這樣算：</strong>把測站緯度 <code>48.1195°</code> 代入國際重力公式，先知道該緯度在海平面上的理想重力有多大。</p>
         <div class="math-display" id="math-gt"></div>
       </div>
 
       <div class="step">
         <div class="step-title">
-          <span>ii) 自由空氣修正 <span class="inline-math" data-tex="\mathrm{FAC}">FAC</span></span>
+          <span>步驟 2（ii）：補償離地心較遠的距離 — 自由空氣修正 <span class="inline-math" data-tex="\mathrm{FAC}">FAC</span></span>
           <span class="step-ans" id="ans-fac">+150.57 mGal</span>
         </div>
-        <p>測站高出海平面 <i>h</i>，距離地心較遠使重力變弱，歸算回海平面時須加上高度補償。</p>
+        <p class="step-why"><strong>為什麼這樣算：</strong>測站比海平面高出 487.9 m，重力因此變弱；每高 1 m 少約 0.3086 mGal，把測站降回海平面時要<strong>加回</strong>這個差額。</p>
         <div class="math-display" id="math-fac"></div>
       </div>
 
       <div class="step">
         <div class="step-title">
-          <span>iii) 布格修正 <span class="inline-math" data-tex="\mathrm{BC}">BC</span></span>
+          <span>步驟 3（iii）：扣掉腳下多出的岩石 — 布格修正 <span class="inline-math" data-tex="\mathrm{BC}">BC</span></span>
           <span class="step-ans" id="ans-bc">-54.62 mGal</span>
         </div>
-        <p>測站與海平面間存在密度 <i>ρ<sub>r</sub></i> = 2.67 g/cm³ 的岩石板塊，須扣除此板塊額外產生的向下引力。</p>
+        <p class="step-why"><strong>為什麼這樣算：</strong>海平面以上這層 487.9 m 厚的岩石會產生額外拉力使讀數變大，所以要<strong>減去</strong>這層岩石板塊造成的重力。</p>
         <div class="math-display" id="math-bc"></div>
       </div>
 
       <div class="step">
         <div class="step-title">
-          <span>iv) 自由空氣重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{FA}}">Δ<i>g</i><sub>FA</sub></span></span>
+          <span>步驟 4（iv）：求自由空氣重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{FA}}">Δ<i>g</i><sub>FA</sub></span></span>
           <span class="step-ans" id="ans-fa">-33.04 mGal</span>
         </div>
+        <p class="step-why"><strong>為什麼這樣算：</strong>用「實際觀測值」減掉「理論基準值」，再加上「高度修正（FAC）」，就是只考慮高度後和標準地球的差距。</p>
         <div class="math-display" id="math-fa"></div>
       </div>
 
       <div class="step">
         <div class="step-title">
-          <span>v) 布格重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{BA}}">Δ<i>g</i><sub>BA</sub></span></span>
+          <span>步驟 5（v）：求布格重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{BA}}">Δ<i>g</i><sub>BA</sub></span></span>
           <span class="step-ans" id="ans-ba">-87.66 mGal</span>
         </div>
+        <p class="step-why"><strong>為什麼這樣算：</strong>在自由空氣異常的基礎上，再把腳下多出的岩石板塊引力扣掉（加上負號的 BC），得到的負值代表地下整體質量比標準地殼輕。</p>
         <div class="math-display" id="math-ba"></div>
       </div>
 
-      <h3>(b) 海洋表面測站（<i>h</i> = 0 m，水深 <i>d</i> = 487.9 m，<i>ρ<sub>w</sub></i> = 1.03 g/cm³）</h3>
+      <h3>題 (b) 海洋測站解題步驟（海平面 <i>h</i> = 0 m，水深 <i>d</i> = 487.9 m，海水密度 <i>ρ<sub>w</sub></i> = 1.03 g/cm³）</h3>
 
       <div class="step">
         <div class="step-title">
-          <span>海洋自由空氣重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{FA,\,ocean}}">Δ<i>g</i><sub>FA,ocean</sub></span></span>
+          <span>步驟 1：求海洋自由空氣重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{FA,\,ocean}}">Δ<i>g</i><sub>FA,ocean</sub></span></span>
           <span class="step-ans" id="ans-fa-ocean">-183.60 mGal</span>
         </div>
-        <p>測站位於海平面上（<i>h</i> = 0 m），故自由空氣修正 FAC = 0。</p>
+        <p class="step-why"><strong>為什麼這樣算：</strong>測站已經在海平面上（高度 <code>h = 0</code>），不用做高度修正（<code>FAC = 0</code>）。直接用觀測值減理論值，少了原本的 +150.57 mGal 補償，負異常變得很明顯。</p>
         <div class="math-display" id="math-fa-ocean"></div>
       </div>
 
       <div class="step">
         <div class="step-title">
-          <span>海洋布格重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{BA,\,ocean}}">Δ<i>g</i><sub>BA,ocean</sub></span></span>
+          <span>步驟 2：補回海水的質量差並求海洋布格重力異常 <span class="inline-math" data-tex="\Delta g_{\mathrm{BA,\,ocean}}">Δ<i>g</i><sub>BA,ocean</sub></span></span>
           <span class="step-ans" id="ans-ba-ocean">-150.05 mGal</span>
         </div>
-        <p>海面下由較輕的海水取代岩石，計算布格異常時須將海水層置換為標準岩石（補回密度差 <i>ρ<sub>r</sub></i> − <i>ρ<sub>w</sub></i> = 1.64 g/cm³）。</p>
+        <p class="step-why"><strong>為什麼這樣算：</strong>海面下 487.9 m 本來該是岩石（2.67 g/cm³），現在換成較輕的海水（1.03 g/cm³），少了 <code>2.67 - 1.03 = 1.64 g/cm³</code> 的密度。把海水「換回岩石」會增加重力，所以海洋布格修正是<strong>正值（+33.55 mGal）</strong>，再加回自由空氣異常即可。</p>
         <div class="math-display" id="math-ba-ocean"></div>
       </div>
     </section>
 
-    <section id="principles">
-      <h2>3. 物理原理與陸海模型對比</h2>
+    <!-- 4. Diagram -->
+    <section id="diagram">
+      <h2>4. 陸地與海洋修正圖解</h2>
       <div class="diagram-wrap">
-        <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" aria-label="陸地與海洋重力修正模型示意圖">
+        <svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg" aria-label="陸地與海洋重力修正圖解">
           <defs>
             <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <line x1="0" y1="0" x2="0" y2="8" stroke="#9aa3af" stroke-width="1" opacity="0.5"/>
             </pattern>
           </defs>
-          <!-- Land -->
           <rect x="12" y="12" width="385" height="246" rx="6" fill="#fff" stroke="#e3e6eb"/>
-          <text x="28" y="36" font-size="14" font-weight="700" fill="#1a1d21">(a) 陸地測站（h = 487.9 m）</text>
+          <text x="28" y="36" font-size="14" font-weight="700" fill="#1a1d21">(a) 陸地測站：高出海平面 487.9 m</text>
           <rect x="34" y="88" width="340" height="68" fill="#eceff3" stroke="#8c95a3"/>
           <rect x="34" y="88" width="340" height="68" fill="url(#hatch)"/>
           <rect x="34" y="156" width="340" height="84" fill="#dfe3dc" stroke="#8c95a3"/>
           <line x1="26" y1="156" x2="384" y2="156" stroke="#0f62fe" stroke-width="1.8" stroke-dasharray="5,4"/>
           <polygon points="204,72 197,87 211,87" fill="#da1e28"/>
           <text x="218" y="81" font-size="12" font-weight="600" fill="#da1e28">測站 g_obs</text>
-          <text x="46" y="120" font-size="12" fill="#1a1d21">多餘岩石板塊 ρ_r = 2.67 g/cm³</text>
-          <text x="46" y="139" font-size="11.5" fill="#555b64">FAC = +150.57 mGal ｜ BC = -54.62 mGal</text>
-          <text x="46" y="176" font-size="11.5" font-weight="600" fill="#0f62fe">海平面 (h = 0 m)</text>
+          <text x="46" y="118" font-size="12" fill="#1a1d21">多出來的岩石 (2.67 g/cm³) → 要扣掉</text>
+          <text x="46" y="138" font-size="11.5" fill="#525862">高度修正 FAC = +150.57 ｜ 布格修正 BC = -54.62</text>
+          <text x="46" y="176" font-size="11.5" font-weight="600" fill="#0f62fe">海平面基準線 (h = 0 m)</text>
           <text x="46" y="212" font-size="12" fill="#1a1d21">Δg_FA = -33.04 mGal ｜ Δg_BA = -87.66 mGal</text>
 
-          <!-- Ocean -->
           <rect x="423" y="12" width="385" height="246" rx="6" fill="#fff" stroke="#e3e6eb"/>
-          <text x="439" y="36" font-size="14" font-weight="700" fill="#1a1d21">(b) 海洋表面測站（h = 0 m，水深 d = 487.9 m）</text>
+          <text x="439" y="36" font-size="14" font-weight="700" fill="#1a1d21">(b) 海洋測站：在海平面上、水深 487.9 m</text>
           <line x1="437" y1="88" x2="795" y2="88" stroke="#0f62fe" stroke-width="1.8"/>
           <rect x="445" y="88" width="340" height="68" fill="#dbeafe" stroke="#3b82f6"/>
           <rect x="445" y="156" width="340" height="84" fill="#dfe3dc" stroke="#8c95a3"/>
           <polygon points="615,72 608,87 622,87" fill="#da1e28"/>
           <text x="629" y="81" font-size="12" font-weight="600" fill="#da1e28">海洋測站 g_obs</text>
-          <text x="457" y="118" font-size="12" fill="#1e3a8a">海水層 ρ_w = 1.03 g/cm³（質量虧損 Δρ = 1.64）</text>
-          <text x="457" y="138" font-size="11.5" fill="#198038" font-weight="600">FAC = 0 mGal ｜ 補回 BC_marine = +33.55 mGal</text>
+          <text x="457" y="118" font-size="12" fill="#1e3a8a">海水比較輕 (1.03 vs 2.67) → 換回岩石要加回</text>
+          <text x="457" y="138" font-size="11.5" fill="#198038" font-weight="600">高度修正 FAC = 0 ｜ 海洋布格修正 = +33.55</text>
           <text x="457" y="212" font-size="12" fill="#1a1d21">Δg_FA = -183.60 mGal ｜ Δg_BA = -150.05 mGal</text>
         </svg>
       </div>
-
-      <ul class="principle-list">
-        <li><strong>理論重力：</strong>地球因自轉離心力與扁率橢球幾何，使海平面上的標準重力隨緯度增加而增大。</li>
-        <li><strong>自由空氣修正：</strong>只考慮測站高度距離地心較遠所造成的重力衰減（約 0.3086 mGal/m），不含中間岩層質量；海洋表面測站高程為 0，故修正量為 0。</li>
-        <li><strong>布格修正正負號差別：</strong>陸地高於海平面是「多了一層岩石」，修正須<strong>減去</strong>板塊引力；海洋則是海面下「少了一層岩石（被較輕的海水替代）」，將水置換回岩石須<strong>加上</strong>密度差引力。</li>
-      </ul>
     </section>
 
+    <!-- 5. Calculator -->
     <section id="calculator">
-      <h2>4. 互動驗算工具</h2>
+      <h2>5. 互動驗算工具</h2>
       <div class="calc-box">
         <div class="calc-controls">
           <button type="button" class="btn active" id="modeLandBtn">陸地模式 (a)</button>
@@ -756,8 +791,8 @@ g_t &= 978{,}032.67715\\left(1 + 0.0052790414\\sin^2\\phi + 0.0000232718\\sin^4\
 
         renderMathBlock(
           document.getElementById('math-bc'),
-          `\\mathrm{BC} = -2\\pi G\\rho_r h = -${kB} \\times 2.67 \\times 487.9 \\approx ${fmt(bc)}\\ \\mathrm{mGal}`,
-          `BC = −2<i>πGρ</i><sub>r</sub><i>h</i> = −${kB} × 2.67 × 487.9 ≈ <b>${fmt(bc)} mGal</b>`
+          `\\mathrm{BC} = -${kB}\\,\\rho_r\\,h = -${kB} \\times 2.67 \\times 487.9 \\approx ${fmt(bc)}\\ \\mathrm{mGal}`,
+          `BC = −${kB} <i>ρ</i><sub>r</sub><i>h</i> = −${kB} × 2.67 × 487.9 ≈ <b>${fmt(bc)} mGal</b>`
         );
 
         renderMathBlock(
